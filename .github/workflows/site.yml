@@ -60,11 +60,20 @@ jobs:
       - name: Internal link check
         run: python3 scripts/check-links.py site/dist
 
+      - name: Stage dist under repository base path for lychee
+        run: |
+          rm -rf site/.check-root
+          mkdir -p "site/.check-root/${{ github.event.repository.name }}"
+          cp -r site/dist/. "site/.check-root/${{ github.event.repository.name }}/"
+
       - name: External link check
         uses: lycheeverse/lychee-action@e7477775783ea5526144ba13e8db5eec57747ce8 # v2.9.0
         with:
-          args: --offline --no-progress ./site/dist
+          args: --offline --no-progress --root-dir ./site/.check-root ./site/.check-root/${{ github.event.repository.name }}
           fail: true
+
+      - name: Clean lychee staging directory
+        run: rm -rf site/.check-root
 
       - name: Lighthouse audit (>= 95 all categories)
         run: |
@@ -73,7 +82,7 @@ jobs:
           python3 -m http.server 4321 --directory /tmp/lh-root &
           SERVER_PID=$!
           sleep 2
-          pnpm dlx lighthouse@latest "http://localhost:4321/${{ github.event.repository.name }}/" \
+          CHROME_PATH=/usr/bin/google-chrome pnpm dlx lighthouse@latest "http://localhost:4321/${{ github.event.repository.name }}/" \
             --output=json --output-path=/tmp/lh.json \
             --chrome-flags="--headless=new --no-sandbox" --quiet
           kill "$SERVER_PID" || true
