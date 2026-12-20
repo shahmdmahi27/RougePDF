@@ -1,0 +1,8 @@
+HSPLcom/shahmdmahi/rougepdf/RougePdfApplication;-><init>()V
+HSPLcom/shahmdmahi/rougepdf/RougePdfApplication;->onCreate()V
+HSPLcom/shahmdmahi/rougepdf/MainActivity;-><init>()V
+HSPLcom/shahmdmahi/rougepdf/MainActivity;->onCreate(Landroid/os/Bundle;)V
+HSPLcom/shahmdmahi/rougepdf/MainActivity;->onResume()V
+HSPLcom/shahmdmahi/rougepdf/ui/screens/HomeScreenKt;->HomeScreen(**)V
+HSPLcom/shahmdmahi/rougepdf/ui/theme/ThemeKt;->RougePdfTheme(**)V
+HSPLcom/shahmdmahi/rougepdf/engine/CachePurger;->purge(Ljava/io/File;)V

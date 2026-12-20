@@ -1,0 +1,259 @@
+<resources>
+    <string name="app_name">RougePDF</string>
+    <string name="tagline">Offline PDF toolkit. Every tool is free.</string>
+
+    <!-- Navigation -->
+    <string name="nav_home">Tools</string>
+    <string name="nav_recents">Recents</string>
+    <string name="nav_settings">Settings</string>
+    <string name="action_back">Back</string>
+    <string name="action_cancel">Cancel</string>
+    <string name="action_done">Done</string>
+    <string name="action_save">Save</string>
+    <string name="action_share">Share</string>
+    <string name="action_open">Open</string>
+    <string name="action_copy">Copy</string>
+    <string name="action_clear">Clear</string>
+    <string name="action_pick_pdf">Choose PDF</string>
+    <string name="action_add_pdfs">Add PDFs</string>
+    <string name="action_add_images">Add images</string>
+    <string name="action_remove">Remove</string>
+    <string name="action_move_up">Move up</string>
+    <string name="action_move_down">Move down</string>
+    <string name="action_duplicate">Duplicate</string>
+    <string name="action_rotate_left">Rotate left</string>
+    <string name="action_rotate_right">Rotate right</string>
+    <string name="action_reset">Reset</string>
+    <string name="action_apply">Apply</string>
+    <string name="action_ok">OK</string>
+    <string name="action_close">Close</string>
+
+    <!-- Home -->
+    <string name="home_section_core">Core tools</string>
+    <string name="home_section_more">More tools</string>
+    <string name="home_section_recent">Recent files</string>
+    <string name="home_see_all">See all</string>
+    <string name="home_no_recents">No recent files yet. Open or convert a PDF to see it here.</string>
+    <string name="remove_ads_title">Remove ads</string>
+    <string name="remove_ads_copy">Remove ads. One-time purchase. Removes all ads on every device signed in to your Google account. Nothing else is locked, because every tool is already free.</string>
+    <string name="remove_ads_active">Ads are removed for this Google account.</string>
+    <string name="remove_ads_buy_with_price">Remove ads (%1$s)</string>
+    <string name="remove_ads_unavailable">Price unavailable. Check your connection.</string>
+    <string name="restore_purchase">Restore purchase</string>
+    <string name="privacy_notice_short">Files stay on this device. No account or upload required.</string>
+
+    <!-- Tool names & descriptions -->
+    <string name="tool_view">Open PDF</string>
+    <string name="tool_view_desc">Read, zoom, thumbnails, night mode</string>
+    <string name="tool_merge">Merge PDF</string>
+    <string name="tool_merge_desc">Combine multiple PDFs in order</string>
+    <string name="tool_split">Split PDF</string>
+    <string name="tool_split_desc">By ranges, every N pages, or extract</string>
+    <string name="tool_organize">Organize pages</string>
+    <string name="tool_organize_desc">Reorder, rotate, duplicate, delete</string>
+    <string name="tool_image_to_pdf">Image to PDF</string>
+    <string name="tool_image_to_pdf_desc">Combine photos into one PDF</string>
+    <string name="tool_pdf_to_images">PDF to images</string>
+    <string name="tool_pdf_to_images_desc">Export pages as PNG or JPG</string>
+    <string name="tool_compress">Compress</string>
+    <string name="tool_compress_desc">Reduce image-heavy PDF size</string>
+    <string name="tool_protect">Protect PDF</string>
+    <string name="tool_protect_desc">Encrypt with AES-256 password</string>
+    <string name="tool_unlock">Unlock PDF</string>
+    <string name="tool_unlock_desc">Remove password you know</string>
+    <string name="tool_watermark">Watermark</string>
+    <string name="tool_watermark_desc">Add text or image mark</string>
+    <string name="tool_page_numbers">Page numbers</string>
+    <string name="tool_page_numbers_desc">Stamp page numbers cleanly</string>
+    <string name="tool_sign">Visual sign</string>
+    <string name="tool_sign_desc">Draw or place signature image</string>
+    <string name="tool_extract_text">Extract text</string>
+    <string name="tool_extract_text_desc">Save selectable text as .txt</string>
+    <string name="tool_scan">Scan to PDF</string>
+    <string name="tool_scan_desc">Manual crop and color filters</string>
+    <string name="tool_metadata">Edit metadata</string>
+    <string name="tool_metadata_desc">Update title, author, subject</string>
+
+    <!-- Plurals -->
+    <plurals name="page_count">
+        <item quantity="one">%d page</item>
+        <item quantity="other">%d pages</item>
+    </plurals>
+    <plurals name="file_count">
+        <item quantity="one">%d file</item>
+        <item quantity="other">%d files</item>
+    </plurals>
+    <plurals name="image_count">
+        <item quantity="one">%d image</item>
+        <item quantity="other">%d images</item>
+    </plurals>
+
+    <!-- Errors -->
+    <string name="error_corrupt">This file could not be read as a valid PDF.</string>
+    <string name="error_password_required">This PDF is encrypted. Enter its password to continue.</string>
+    <string name="error_wrong_password">The password did not match this PDF.</string>
+    <string name="error_zero_pages">This PDF has no pages.</string>
+    <string name="error_empty_input">Select at least one input before continuing.</string>
+    <string name="error_invalid_range">Invalid page range: %1$s</string>
+    <string name="error_storage">Not enough storage or memory to finish this task.</string>
+    <string name="error_io">File access failed. Check permissions and try again.</string>
+    <string name="error_cancelled">Operation cancelled.</string>
+    <string name="error_file_missing">This file was moved, deleted, or access was revoked.</string>
+
+    <!-- Viewer -->
+    <string name="viewer_page_indicator">%1$d / %2$d</string>
+    <string name="viewer_jump_title">Jump to page</string>
+    <string name="viewer_jump_hint">Page number (1–%1$d)</string>
+    <string name="viewer_night_mode">Night mode</string>
+    <string name="viewer_thumbnails">Thumbnails</string>
+    <string name="viewer_unlock_title">PDF is password-protected</string>
+    <string name="viewer_unlock_note">Enter the password to view this file. RougePDF decrypts a temporary local copy and deletes it when you close the viewer.</string>
+
+    <!-- Merge / Split / Organize -->
+    <string name="merge_empty">Select two or more PDFs to merge. You can add files from different folders.</string>
+    <string name="merge_action">Merge PDFs</string>
+    <string name="split_mode_ranges">Page ranges</string>
+    <string name="split_mode_every_n">Every N pages</string>
+    <string name="split_mode_extract">Extract selected</string>
+    <string name="split_ranges_hint">Example: 1-3, 5, 7-9</string>
+    <string name="split_every_n_hint">Pages per output file</string>
+    <string name="split_action">Split PDF</string>
+    <string name="organize_hint">Use controls on each page to reorder, rotate, duplicate, or delete.</string>
+    <string name="organize_action">Save organized PDF</string>
+    <string name="organize_min_one">A PDF must keep at least one page.</string>
+
+    <!-- Image to PDF / PDF to Images -->
+    <string name="page_size_label">Page size</string>
+    <string name="page_size_a4">A4</string>
+    <string name="page_size_letter">Letter</string>
+    <string name="page_size_fit_image">Fit image</string>
+    <string name="margin_label">Margins</string>
+    <string name="margin_none">None</string>
+    <string name="margin_small">Small</string>
+    <string name="margin_medium">Medium</string>
+    <string name="orientation_label">Orientation</string>
+    <string name="orientation_auto">Auto</string>
+    <string name="orientation_portrait">Portrait</string>
+    <string name="orientation_landscape">Landscape</string>
+    <string name="fit_mode_label">Fit mode</string>
+    <string name="fit_mode_fit">Fit</string>
+    <string name="fit_mode_fill">Fill</string>
+    <string name="fit_mode_center">Center</string>
+    <string name="convert_action">Create PDF</string>
+    <string name="export_format_label">Format</string>
+    <string name="jpeg_quality_label">JPEG quality: %1$d%%</string>
+    <string name="page_selection_optional">Pages (blank for all, e.g. 1-3, 5)</string>
+    <string name="export_images_action">Export images</string>
+
+    <!-- Compress -->
+    <string name="compress_honest_note">Compression re-encodes embedded images only. Text-only or already optimized PDFs may not shrink. If the output is not smaller, your original file is kept unchanged.</string>
+    <string name="compress_preset_light">Light</string>
+    <string name="compress_preset_balanced">Balanced</string>
+    <string name="compress_preset_strong">Strong</string>
+    <string name="compress_action">Compress PDF</string>
+    <string name="compress_not_shrunk">This file did not shrink further. Your original file was kept unchanged.</string>
+    <string name="compress_before_after">Before: %1$s  |  After: %2$s</string>
+
+    <!-- Protect & Unlock -->
+    <string name="password_label">Password</string>
+    <string name="password_confirm_label">Confirm password</string>
+    <string name="password_owner_label">Owner password (optional)</string>
+    <string name="password_mismatch">Passwords do not match.</string>
+    <string name="protect_note">Encrypts using AES-256. Keep your password safe; RougePDF cannot recover forgotten passwords.</string>
+    <string name="protect_allow_print">Allow printing</string>
+    <string name="protect_allow_copy">Allow copying text and images</string>
+    <string name="protect_action">Protect PDF</string>
+    <string name="unlock_note">Removes password protection only when you supply the valid password. RougePDF does not crack or bypass PDF passwords.</string>
+    <string name="unlock_action">Unlock PDF</string>
+
+    <!-- P1 Tools -->
+    <string name="watermark_text_mode">Text</string>
+    <string name="watermark_image_mode">Image</string>
+    <string name="watermark_text_label">Watermark text</string>
+    <string name="watermark_opacity_label">Opacity: %1$d%%</string>
+    <string name="watermark_pick_image">Choose watermark image</string>
+    <string name="watermark_diagonal">Diagonal</string>
+    <string name="watermark_center">Center</string>
+    <string name="page_numbers_position">Position</string>
+    <string name="page_numbers_bottom_center">Bottom center</string>
+    <string name="page_numbers_bottom_right">Bottom right</string>
+    <string name="page_numbers_top_right">Top right</string>
+    <string name="page_numbers_format">Format</string>
+    <string name="page_numbers_start">Start number</string>
+    <string name="sign_honest_note">Visual signature only. This places a flattened image on the PDF page and is not a cryptographic digital signature.</string>
+    <string name="sign_draw_tab">Draw</string>
+    <string name="sign_import_tab">Import image</string>
+    <string name="sign_clear">Clear drawing</string>
+    <string name="sign_pick_image">Choose signature image</string>
+    <string name="sign_page_label">Page to sign (1–%1$d)</string>
+    <string name="sign_x_label">Horizontal position: %1$d%%</string>
+    <string name="sign_y_label">Vertical position: %1$d%%</string>
+    <string name="sign_size_label">Width: %1$d%%</string>
+    <string name="sign_action">Apply signature</string>
+    <string name="extract_text_action">Extract text</string>
+    <string name="extract_text_no_ocr">No selectable text was found in this PDF. Scanned PDFs contain images only, and RougePDF does not include OCR.</string>
+    <string name="extract_text_copied">Text copied to clipboard.</string>
+    <string name="scan_permission_title">Camera access needed</string>
+    <string name="scan_permission_body">Camera access is used only to capture document pages on this device.</string>
+    <string name="scan_grant_camera">Allow camera</string>
+    <string name="scan_capture">Capture page</string>
+    <string name="scan_manual_crop_note">Drag the four corners manually to fit the page. No automatic edge detection is used.</string>
+    <string name="scan_add_page">Add page to PDF</string>
+    <string name="scan_finish_pdf">Create scanned PDF</string>
+    <string name="scan_filter_original">Original</string>
+    <string name="scan_filter_document">Document</string>
+    <string name="scan_filter_grayscale">Grayscale</string>
+    <string name="scan_filter_bw">Black &amp; white</string>
+    <string name="meta_title">Title</string>
+    <string name="meta_author">Author</string>
+    <string name="meta_subject">Subject</string>
+    <string name="meta_keywords">Keywords</string>
+    <string name="meta_creator">Creator</string>
+    <string name="meta_save_action">Save metadata</string>
+
+    <!-- Result & Progress -->
+    <string name="processing_label">Processing locally…</string>
+    <string name="result_title">Ready</string>
+    <string name="result_saved">Saved to selected location.</string>
+    <string name="result_save_failed">Could not save file to that location.</string>
+    <string name="share_choose_action">What would you like to do with this PDF?</string>
+
+    <!-- Recents -->
+    <string name="recents_title">Recent files</string>
+    <string name="recents_clear_all">Clear list</string>
+    <string name="recents_empty">Your recently opened PDFs will appear here.</string>
+    <string name="recents_encrypted">Encrypted</string>
+
+    <!-- Settings -->
+    <string name="settings_title">Settings</string>
+    <string name="settings_appearance">Appearance</string>
+    <string name="settings_theme">Theme</string>
+    <string name="theme_system">System default</string>
+    <string name="theme_dark">Dark</string>
+    <string name="theme_light">Light</string>
+    <string name="settings_dynamic_color">Dynamic color</string>
+    <string name="settings_dynamic_color_desc">Match system wallpaper colors on Android 12+</string>
+    <string name="settings_language">Language</string>
+    <string name="language_system">System default</string>
+    <string name="language_en">English</string>
+    <string name="language_bn">বাংলা</string>
+    <string name="settings_default_page_size">Default page size</string>
+    <string name="settings_storage">Storage</string>
+    <string name="settings_clear_cache">Clear temporary cache</string>
+    <string name="settings_cache_size">Temporary files: %1$s</string>
+    <string name="settings_cache_cleared">Temporary cache cleared.</string>
+    <string name="settings_privacy_monetization">Privacy and ads</string>
+    <string name="settings_privacy_options">Privacy options</string>
+    <string name="settings_privacy_options_desc">Review or change ad consent choices</string>
+    <string name="settings_about">About</string>
+    <string name="settings_licenses">Open-source licenses</string>
+    <string name="settings_privacy_policy">Privacy policy</string>
+    <string name="settings_about_app">About RougePDF</string>
+    <string name="about_body">RougePDF %1$s\nDeveloper: Shah Md. Mahi\n\nEvery PDF operation runs locally on your device. No document data is uploaded. The app shows Google AdMob ads and offers one optional one-time Remove ads purchase.</string>
+    <string name="privacy_policy_local_title">Privacy summary</string>
+    <string name="privacy_policy_local_body">Your PDFs and images are processed exclusively on your device and never leave it. RougePDF does not require an account, does not run developer servers, and does not include analytics or crash-reporting SDKs.\n\nThird-party SDKs used:\n- Google AdMob and User Messaging Platform (UMP) for ads and consent management\n- Google Play Billing for the optional one-time Remove ads purchase\n\nIf you purchase Remove ads, ad SDK initialization is skipped. You can manage consent options in Settings whenever required in your region, and reset or opt out of your Android Advertising ID in system settings.\n\nNote: This draft summary requires owner legal review before store publication.</string>
+    <string name="licenses_empty">License metadata unavailable.</string>
+    <string name="settings_debug_tools">Debug tools</string>
+    <string name="settings_ad_inspector">Open Ad Inspector</string>
+    <string name="settings_debug_eea_consent">Test EEA consent form</string>
+</resources>
