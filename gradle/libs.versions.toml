@@ -44,7 +44,7 @@ playReview = "2.0.2"
 
 # Debug & quality tools
 leakcanary = "2.14"
-spotless = "8.9.0"
+spotless = "8.12.0"
 ktlint = "1.8.0"
 detekt = "2.0.0-alpha.8"
 kover = "0.9.9"
