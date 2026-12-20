@@ -1,0 +1,46 @@
+config:
+  validation: true
+  warningsAsErrors: true
+
+naming:
+  FunctionNaming:
+    ignoreAnnotated: ['Composable']
+  MatchingDeclarationName:
+    active: false
+
+style:
+  MagicNumber:
+    active: false
+  MaxLineLength:
+    active: false
+  UnusedPrivateFunction:
+    active: true
+  UnusedPrivateProperty:
+    active: true
+  ReturnCount:
+    active: false
+
+complexity:
+  LargeClass:
+    allowedLines: 1200
+  LongMethod:
+    allowedLines: 320
+  LongParameterList:
+    allowedFunctionParameters: 16
+    allowedConstructorParameters: 16
+  CyclomaticComplexMethod:
+    allowedComplexity: 40
+  TooManyFunctions:
+    active: false
+  NestedBlockDepth:
+    allowedDepth: 7
+
+exceptions:
+  TooGenericExceptionCaught:
+    active: false
+
+coroutines:
+  GlobalCoroutineUsage:
+    active: true
+  SuspendFunWithFlowReturnType:
+    active: true

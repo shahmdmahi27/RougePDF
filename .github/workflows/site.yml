@@ -1,0 +1,116 @@
+name: Site
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "site/**"
+      - "design/**"
+      - ".github/workflows/site.yml"
+  pull_request:
+    branches: [main]
+    paths:
+      - "site/**"
+      - "design/**"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build-and-verify:
+    name: Build, Validate, Link Check & Lighthouse
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+
+      - name: Setup Node.js
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: "22"
+          cache: pnpm
+          cache-dependency-path: site/pnpm-lock.yaml
+
+      - name: Install site dependencies
+        run: pnpm --dir site install --frozen-lockfile
+
+      - name: Build static site
+        env:
+          SITE_URL: https://${{ github.repository_owner }}.github.io
+          BASE_PATH: /${{ github.event.repository.name }}
+        run: pnpm --dir site build
+
+      - name: Anti-slop check
+        run: python3 scripts/check-anti-slop.py
+
+      - name: HTML validation
+        run: pnpm --dir site exec html-validate "dist/**/*.html"
+
+      - name: Internal link check
+        run: python3 scripts/check-links.py site/dist
+
+      - name: External link check
+        uses: lycheeverse/lychee-action@e7477775783ea5526144ba13e8db5eec57747ce8 # v2.9.0
+        with:
+          args: --offline --no-progress ./site/dist
+          fail: true
+
+      - name: Lighthouse audit (>= 95 all categories)
+        run: |
+          mkdir -p /tmp/lh-root
+          ln -sfn "$PWD/site/dist" "/tmp/lh-root/${{ github.event.repository.name }}"
+          python3 -m http.server 4321 --directory /tmp/lh-root &
+          SERVER_PID=$!
+          sleep 2
+          pnpm dlx lighthouse@latest "http://localhost:4321/${{ github.event.repository.name }}/" \
+            --output=json --output-path=/tmp/lh.json \
+            --chrome-flags="--headless=new --no-sandbox" --quiet
+          kill "$SERVER_PID" || true
+          python3 - <<'PY'
+          import json, sys
+          data = json.load(open("/tmp/lh.json"))
+          cats = data["categories"]
+          failed = []
+          for k, v in cats.items():
+              score = int(round(v["score"] * 100))
+              print(f"{k}: {score}")
+              if score < 95:
+                  failed.append((k, score))
+          if failed:
+              sys.exit(f"Lighthouse threshold (<95) failed: {failed}")
+          PY
+
+      - name: Configure Pages
+        if: github.event_name != 'pull_request'
+        uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
+
+      - name: Upload Pages artifact
+        if: github.event_name != 'pull_request'
+        uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
+        with:
+          path: site/dist
+
+  deploy:
+    name: Deploy GitHub Pages
+    if: github.event_name != 'pull_request'
+    needs: build-and-verify
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1

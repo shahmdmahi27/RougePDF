@@ -1,0 +1,87 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    name: Build, Lint, Test & Release Bundle Check
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Validate Gradle Wrapper
+        uses: gradle/actions/wrapper-validation@e8fca55a592a1b6a1217db26eec54c8faaf5aceb # v6.5.0
+
+      - name: Setup JDK 17
+        uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@e8fca55a592a1b6a1217db26eec54c8faaf5aceb # v6.5.0
+
+      - name: Install Android SDK Platform 37.2
+        run: yes | sdkmanager "platforms;android-37.2" > /dev/null || true
+
+      - name: Setup Python
+        run: python3 -m pip install --quiet pillow cairosvg
+
+      - name: Check anti-slop rules
+        run: python3 scripts/check-anti-slop.py
+
+      - name: Export and validate assets
+        run: |
+          python3 scripts/export-assets.py
+          python3 scripts/validate-assets.py
+
+      - name: Format, static analysis, lint, tests, coverage, licenses & debug build
+        run: |
+          ./gradlew \
+            spotlessCheck \
+            detekt \
+            lintDebug \
+            testDebugUnitTest \
+            :pdf-engine:koverVerify \
+            :app:verifyLicenseCompliance \
+            assembleDebug
+
+      - name: Verify release build blocks sample AdMob IDs
+        run: |
+          if ./gradlew :app:verifyReleaseAdIds; then
+            echo "ERROR: verifyReleaseAdIds unexpectedly passed with sample IDs"
+            exit 1
+          fi
+          echo "Confirmed: verifyReleaseAdIds blocked sample IDs."
+
+      - name: Release bundle R8 build and verification (unsigned dry run)
+        run: |
+          ./gradlew :app:bundleRelease :app:verifyMergedManifestPermissions \
+            -Prougepdf.admobAppId=ca-app-pub-1111111111111111~1111111111 \
+            -Prougepdf.admobBannerId=ca-app-pub-1111111111111111/1111111111 \
+            -Prougepdf.admobNativeId=ca-app-pub-1111111111111111/2222222222 \
+            -Prougepdf.admobInterstitialId=ca-app-pub-1111111111111111/3333333333
+          python3 scripts/verify-aab.py app/build/outputs/bundle/release/app-release.aab
+
+      - name: Upload reports
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: ci-reports
+          path: |
+            **/build/reports/
+            app/src/main/res/raw/aboutlibraries.json
+          if-no-files-found: ignore

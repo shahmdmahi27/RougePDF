@@ -1,0 +1,39 @@
+*.iml
+.gradle
+/local.properties
+/.idea
+.DS_Store
+/build
+*/build
+.cxx
+captures/
+.externalNativeBuild
+
+# Secrets and signing keys must never enter git
+*.jks
+*.keystore
+*.p12
+*.pem
+keystore.properties
+*service-account*.json
+*play-credentials*.json
+google-services.json
+.env
+.env.*
+
+# Node and Astro build artifacts
+site/node_modules/
+site/dist/
+site/.astro/
+node_modules/
+
+# Python caches
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Local test & temp outputs
+/tmp/
+*.aab
+*.apk
+mapping.txt
