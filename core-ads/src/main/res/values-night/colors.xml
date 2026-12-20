@@ -1,0 +1,11 @@
+<resources>
+    <color name="native_ad_card_bg">#2A2422</color>
+    <color name="native_ad_card_stroke">#463D3A</color>
+    <color name="native_ad_badge_bg">#463D3A</color>
+    <color name="native_ad_badge_text">#F4EFEA</color>
+    <color name="native_ad_headline">#F4EFEA</color>
+    <color name="native_ad_body">#CBBFB9</color>
+    <color name="native_ad_advertiser">#CBBFB9</color>
+    <color name="native_ad_cta_bg">#F06A72</color>
+    <color name="native_ad_cta_text">#3B060B</color>
+</resources>
