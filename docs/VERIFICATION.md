@@ -169,6 +169,12 @@ gh workflow run instrumented.yml --repo shahmdmahi27/RougePDF
 - `:app:connectedDebugAndroidTest` on local API 37 hit host-CPU starvation `BIND APPLICATION ANR` (`timeoutMillis=8000`, `5.1%` CPU) alongside simultaneous `ANR in com.android.systemui` and `ANR in com.google.android.as` during post-boot emulator load (zero Java or native app crash). The full suite passed cleanly on the API 36 KVM GitHub Actions runner (`50660600049`).
 - Connected USB phone `ee99c256` remained `unauthorized` (previously observed as `SM_A500F`, API 25 < `minSdk 26`) and was not targeted.
 
+## Stage 5 — AdMob Secrets & Root `app-ads.txt` (2026-12-21)
+- Configured 4 AdMob GitHub Actions secrets in `shahmdmahi27/RougePDF` via `gh secret set` (verified via `gh secret list`; values never committed to git): `ADMOB_APP_ID`, `ADMOB_BANNER_ID`, `ADMOB_NATIVE_ID`, `ADMOB_INTERSTITIAL_ID`.
+- Published public root user site `https://github.com/shahmdmahi27/shahmdmahi27.github.io` (`https_enforced=true`, `status=built`).
+- Verified `curl -i https://shahmdmahi27.github.io/app-ads.txt` returns `HTTP/2 200` (`content-type: text/plain; charset=utf-8`) with `google.com, pub-3343008213040694, DIRECT, f08c47fec0942fa0`.
+- Updated `site/public/app-ads.txt` mirror in `RougePDF`.
+
 ## Local Emulator Attempt (Initial 2026-12-20 Run — Superseded by Stage 3 Above)
 ```bash
 "$ANDROID_HOME/emulator/emulator" -avd Medium_Phone_API_37.0 -no-window -no-audio -no-boot-anim -memory 2048 -gpu swiftshader_indirect

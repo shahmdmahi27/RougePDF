@@ -24,13 +24,13 @@ Complete these steps in order before launching RougePDF on Google Play. None of 
 - [ ] In Play Console > Users and permissions > Invite new users > enter the service account email > grant **Releases** permission for RougePDF only.
 
 ## 5. AdMob App, Ad Units & `app-ads.txt`
-- [ ] In AdMob, create the Android app **RougePDF** (package `com.shahmdmahi.rougepdf`) and link it to the Play listing once published.
-- [ ] Create three ad units:
+- [x] In AdMob, create the Android app **RougePDF** (package `com.shahmdmahi.rougepdf`) — *(link it to the Play listing once published in Stage 6/10)*.
+- [x] Create three ad units:
   - Adaptive Banner (used on Home, Recents, Result)
   - Native Advanced (used in Recents after 3rd item)
   - Interstitial (used on Return Home transition only)
-- [ ] Configure Privacy & messaging > **GDPR** (and US state regulations if applicable) in AdMob so Google UMP serves the required consent form.
-- [ ] Publish `app-ads.txt` containing your real publisher line (`google.com, pub-XXXXXXXXXXXXXXXX, DIRECT, f08c47fec0942fa0`) at the **root domain** (`https://shahmdmahi27.github.io/app-ads.txt` via your user site repo `shahmdmahi27/shahmdmahi27.github.io`), NOT only under `/RougePDF/app-ads.txt`.
+- [x] Configure Privacy & messaging > **GDPR** and **US state regulations** in AdMob so Google UMP serves the required consent form.
+- [x] Publish `app-ads.txt` containing your real publisher line (`google.com, pub-3343008213040694, DIRECT, f08c47fec0942fa0`) at the **root domain** (`https://shahmdmahi27.github.io/app-ads.txt` via `shahmdmahi27/shahmdmahi27.github.io`).
 
 ## 6. GitHub Repository Secrets
 Add under GitHub > Settings > Secrets and variables > Actions:
@@ -39,10 +39,10 @@ Add under GitHub > Settings > Secrets and variables > Actions:
 - [ ] `KEY_ALIAS`
 - [ ] `KEY_PASSWORD`
 - [ ] `PLAY_SERVICE_ACCOUNT_JSON` (full JSON text of service account key)
-- [ ] `ADMOB_APP_ID`
-- [ ] `ADMOB_BANNER_ID`
-- [ ] `ADMOB_NATIVE_ID`
-- [ ] `ADMOB_INTERSTITIAL_ID`
+- [x] `ADMOB_APP_ID`
+- [x] `ADMOB_BANNER_ID`
+- [x] `ADMOB_NATIVE_ID`
+- [x] `ADMOB_INTERSTITIAL_ID`
 
 ## 7. Play Billing (`remove_ads`)
 - [ ] Confirm your Play Console merchant / payments profile is active and eligible to sell one-time products. *(If blocked, pass `-Prougepdf.billingUiEnabled=false` until approved so no non-functional purchase button ships.)*
