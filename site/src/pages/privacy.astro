@@ -1,0 +1,63 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const base = import.meta.env.BASE_URL.endsWith('/')
+  ? import.meta.env.BASE_URL
+  : `${import.meta.env.BASE_URL}/`;
+---
+
+<BaseLayout
+  title="Privacy Policy — RougePDF"
+  description="RougePDF privacy policy covering local PDF processing, Google AdMob, User Messaging Platform (UMP), and Google Play Billing."
+  lang="en"
+  canonicalPath={`${base}privacy/`}
+  altEnPath={`${base}privacy/`}
+  altBnPath={`${base}privacy/`}
+>
+  <h1>Privacy Policy</h1>
+  <p class="lead">Effective date: December 20, 2026. Developer: Shah Md. Mahi.</p>
+
+  <div class="notice">
+    <p><strong>Notice:</strong> This privacy policy draft is prepared for store preparation and requires human legal review before publication. Replace the contact email placeholder before publishing.</p>
+  </div>
+
+  <h2>1. Documents never leave your device</h2>
+  <p>
+    RougePDF processes all PDF files, images, text extractions, signatures, and scans locally on your Android device.
+    The developer does not operate backend servers, databases, accounts, analytics SDKs, or crash-reporting SDKs.
+    No document contents, file names, or passwords are sent to the developer.
+  </p>
+
+  <h2>2. Third-party SDKs</h2>
+  <p>Only the following Google services are integrated:</p>
+  <ul>
+    <li><strong>Google AdMob</strong> (advertising): may collect device identifiers (including the Android Advertising ID), IP address (to infer approximate location), app interaction data, and diagnostics for ad serving, measurement, and fraud prevention. See <a href="https://policies.google.com/privacy">Google Privacy Policy</a> and <a href="https://developers.google.com/admob/android/privacy/play-data-disclosure">AdMob Google Play data disclosure</a>.</li>
+    <li><strong>Google User Messaging Platform (UMP)</strong> (consent management): collects and stores consent choices in regions where privacy laws apply (such as the EEA and regulated US states).</li>
+    <li><strong>Google Play Billing</strong> (optional one-time purchase): processes the <code>remove_ads</code> one-time purchase through Google Play. Payment details are handled exclusively by Google Play, not by RougePDF.</li>
+  </ul>
+
+  <h2>3. Advertising ID and consent controls</h2>
+  <p>
+    You can reset or opt out of personalized advertising through your Android device settings (Settings &gt; Google &gt; Ads).
+    Where required by regional law, RougePDF displays a consent form via UMP before requesting ads, and exposes <strong>Settings &gt; Privacy options</strong> to revisit your choices at any time.
+    If you purchase <strong>Remove ads</strong>, ad SDK initialization is skipped.
+  </p>
+
+  <h2>4. Data retention, sale, and children</h2>
+  <ul>
+    <li><strong>Developer retention:</strong> RougePDF retains zero personal or document data on developer systems. Temporary processing files in app cache are cleared automatically on app start and via Settings.</li>
+    <li><strong>No sale of data:</strong> The developer does not sell personal data.</li>
+    <li><strong>Children:</strong> RougePDF is not directed to children under 13.</li>
+  </ul>
+
+  <h2>5. GDPR and CCPA rights</h2>
+  <p>
+    Because the developer collects no personal data directly, requests regarding ad-related data processed by Google should be managed through Google's privacy controls and the in-app Privacy options form. You may also contact the developer with questions using the contact address below.
+  </p>
+
+  <h2>6. Changes and contact</h2>
+  <p>
+    Policy updates will be published on this page with an updated effective date.
+    Contact email: <strong>[CONTACT_EMAIL_PENDING_HUMAN]</strong>
+  </p>
+</BaseLayout>

@@ -1,0 +1,104 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { TOOLS } from '../data/tools';
+
+const base = import.meta.env.BASE_URL.endsWith('/')
+  ? import.meta.env.BASE_URL
+  : `${import.meta.env.BASE_URL}/`;
+const coreTools = TOOLS.filter((t) => t.group === 'core');
+const moreTools = TOOLS.filter((t) => t.group === 'more');
+---
+
+<BaseLayout
+  title="RougePDF — Offline PDF toolkit for Android"
+  description="Merge, split, organize, compress, protect, unlock, and convert PDFs directly on your Android device. Every tool is free with no limits."
+  lang="en"
+  canonicalPath={base}
+  altEnPath={base}
+  altBnPath={`${base}bn/`}
+  includeSoftwareSchema={true}
+>
+  <section>
+    <h1>RougePDF</h1>
+    <p class="lead">
+      A fast, offline PDF toolkit for Android. Every tool is free with no limits, no subscriptions, and no RougePDF watermark on your documents.
+    </p>
+    <p>
+      Documents never leave your device. The app contains Google AdMob ads and offers one optional one-time Remove ads purchase.
+    </p>
+    <a class="play-badge" href="https://play.google.com/store/apps/details?id=com.shahmdmahi.rougepdf">
+      <img src={`${base}google-play-badge.png`} alt="Get it on Google Play" width="215" height="83" />
+    </a>
+  </section>
+
+  <section>
+    <h2>Core tools</h2>
+    <div class="grid">
+      {coreTools.map((tool) => (
+        <a class="card" href={`${base}tools/${tool.slug}/`}>
+          <h3>{tool.titleEn}</h3>
+          <p>{tool.summaryEn}</p>
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <section>
+    <h2>More tools</h2>
+    <div class="grid">
+      {moreTools.map((tool) => (
+        <a class="card" href={`${base}tools/${tool.slug}/`}>
+          <h3>{tool.titleEn}</h3>
+          <p>{tool.summaryEn}</p>
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <section>
+    <h2>Screenshots</h2>
+    <p class="lead">Rendered directly from the RougePDF Android interface using original sample documents.</p>
+    <div class="shot-grid">
+      <img
+        src={`${base}screenshots/en-home.png`}
+        alt="RougePDF home screen showing core offline PDF tools"
+        width="540"
+        height="1080"
+        loading="lazy"
+        decoding="async"
+      />
+      <img
+        src={`${base}screenshots/en-merge.png`}
+        alt="RougePDF Merge PDF tool with ordered sample PDFs"
+        width="540"
+        height="1080"
+        loading="lazy"
+        decoding="async"
+      />
+      <img
+        src={`${base}screenshots/en-compress.png`}
+        alt="RougePDF Compress PDF tool with honest size reporting note and presets"
+        width="540"
+        height="1080"
+        loading="lazy"
+        decoding="async"
+      />
+      <img
+        src={`${base}screenshots/en-tablet-home.png`}
+        alt="RougePDF adaptive tablet layout with navigation rail and four-column tool grid"
+        width="540"
+        height="933"
+        loading="lazy"
+        decoding="async"
+      />
+    </div>
+  </section>
+
+  <section class="notice">
+    <h2>Privacy and monetization</h2>
+    <p>
+      All PDF reading, conversion, compression, and encryption happen locally on your Android phone or tablet. There is no account, no cloud upload, and no developer analytics.
+      The only third-party SDKs are Google AdMob with the User Messaging Platform for ads and consent, and Google Play Billing for the optional Remove ads purchase.
+    </p>
+  </section>
+</BaseLayout>

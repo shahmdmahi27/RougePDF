@@ -1,0 +1,40 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const base = import.meta.env.BASE_URL.endsWith('/')
+  ? import.meta.env.BASE_URL
+  : `${import.meta.env.BASE_URL}/`;
+---
+
+<BaseLayout
+  title="Support and FAQ — RougePDF"
+  description="Answers to common questions about RougePDF passwords, large PDFs, compression results, scanned PDFs, purchases, and consent settings."
+  lang="en"
+  canonicalPath={`${base}support/`}
+  altEnPath={`${base}support/`}
+  altBnPath={`${base}support/`}
+>
+  <h1>Support and FAQ</h1>
+  <p class="lead">Direct answers to common questions about using RougePDF offline on Android.</p>
+
+  <h2>I forgot my PDF password. Can RougePDF unlock it?</h2>
+  <p>No. RougePDF does not crack, guess, or bypass passwords. AES-256 encryption cannot be opened without the exact password used to protect the file.</p>
+
+  <h2>My PDF did not shrink after compression. Why?</h2>
+  <p>RougePDF compresses embedded images only. Text-only documents, vector graphics, or PDFs that already contain heavily compressed JPEGs often cannot be reduced further. When the output is not smaller than the original, RougePDF tells you directly and keeps your original file unchanged.</p>
+
+  <h2>Why did Extract text find nothing on a scanned PDF?</h2>
+  <p>Scanned PDFs store pictures of pages instead of selectable text characters. RougePDF does not include OCR (optical character recognition) or machine learning models.</p>
+
+  <h2>Can RougePDF handle large files?</h2>
+  <p>Yes. PdfBox-Android runs in temp-file-backed streaming mode inside the app cache directory, and page thumbnails use a bounded memory cache sized from your device memory class. Very large documents take longer on older devices; keep the screen open until processing finishes or tap Cancel at any time.</p>
+
+  <h2>I bought Remove ads, or reinstalled the app. How do I restore it?</h2>
+  <p>Open <strong>Settings</strong> and tap <strong>Restore purchase</strong> while signed in to the same Google account used for the purchase. If a purchase is refunded, ads return automatically.</p>
+
+  <h2>How do I change my ad privacy consent choice?</h2>
+  <p>In regions where consent rules apply, open <strong>Settings &gt; Privacy options</strong> to reopen the Google UMP consent form.</p>
+
+  <h2>Are my files deleted from temporary cache?</h2>
+  <p>Temporary working files stay in private app cache storage, are purged automatically on app start, and can be cleared manually via <strong>Settings &gt; Clear temporary cache</strong>.</p>
+</BaseLayout>

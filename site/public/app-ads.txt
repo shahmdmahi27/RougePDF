@@ -1,0 +1,4 @@
+# Replace pub-XXXXXXXXXXXXXXXX with your AdMob publisher ID.
+# IMPORTANT: AdMob crawls app-ads.txt strictly at the ROOT domain (e.g. https://shahmdmahi27.github.io/app-ads.txt),
+# NOT under a project subpath like /RougePDF/app-ads.txt. Publish this file at your user site root.
+google.com, pub-XXXXXXXXXXXXXXXX, DIRECT, f08c47fec0942fa0

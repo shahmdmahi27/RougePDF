@@ -1,0 +1,359 @@
+---
+interface Props {
+  title: string;
+  description: string;
+  lang: 'en' | 'bn';
+  canonicalPath: string;
+  altEnPath: string;
+  altBnPath: string;
+  includeSoftwareSchema?: boolean;
+}
+
+const {
+  title,
+  description,
+  lang,
+  canonicalPath,
+  altEnPath,
+  altBnPath,
+  includeSoftwareSchema = false,
+} = Astro.props;
+
+const base = import.meta.env.BASE_URL.endsWith('/')
+  ? import.meta.env.BASE_URL
+  : `${import.meta.env.BASE_URL}/`;
+const siteOrigin = (Astro.site?.toString() || 'https://shahmdmahi27.github.io').replace(/\/$/, '');
+const fullUrl = `${siteOrigin}${canonicalPath}`;
+const enUrl = `${siteOrigin}${altEnPath}`;
+const bnUrl = `${siteOrigin}${altBnPath}`;
+const ogImageUrl = `${siteOrigin}${base}og-image.png`;
+
+const softwareJsonLd = includeSoftwareSchema
+  ? JSON.stringify({
+      '@context': 'https://schema.org',
+      '@type': 'SoftwareApplication',
+      name: 'RougePDF',
+      operatingSystem: 'Android',
+      applicationCategory: 'UtilitiesApplication',
+      description: 'Offline PDF toolkit for Android. Every tool is free. Contains ads and one optional Remove ads purchase.',
+      offers: {
+        '@type': 'Offer',
+        price: '0',
+        priceCurrency: 'USD',
+      },
+      author: {
+        '@type': 'Person',
+        name: 'Shah Md. Mahi',
+      },
+    })
+  : null;
+const fontFaceCss = `
+  @font-face { font-family: 'Plus Jakarta Sans'; font-style: normal; font-weight: 400; font-display: optional; src: url('${base}fonts/plus-jakarta-sans-400.woff2') format('woff2'); }
+  @font-face { font-family: 'Plus Jakarta Sans'; font-style: normal; font-weight: 600; font-display: optional; src: url('${base}fonts/plus-jakarta-sans-600.woff2') format('woff2'); }
+  @font-face { font-family: 'Plus Jakarta Sans'; font-style: normal; font-weight: 700; font-display: optional; src: url('${base}fonts/plus-jakarta-sans-700.woff2') format('woff2'); }
+  @font-face { font-family: 'Noto Sans Bengali'; font-style: normal; font-weight: 400; font-display: optional; src: url('${base}fonts/noto-sans-bengali-400.woff2') format('woff2'); }
+  @font-face { font-family: 'Noto Sans Bengali'; font-style: normal; font-weight: 600; font-display: optional; src: url('${base}fonts/noto-sans-bengali-600.woff2') format('woff2'); }
+  @font-face { font-family: 'Noto Sans Bengali'; font-style: normal; font-weight: 700; font-display: optional; src: url('${base}fonts/noto-sans-bengali-700.woff2') format('woff2'); }
+`;
+---
+
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={fullUrl} />
+    <link rel="alternate" hreflang="en" href={enUrl} />
+    <link rel="alternate" hreflang="bn" href={bnUrl} />
+    <link rel="alternate" hreflang="x-default" href={enUrl} />
+
+    <link rel="icon" href={`${base}favicon.ico`} sizes="any" />
+    <link rel="icon" href={`${base}icon.svg`} type="image/svg+xml" />
+    <link rel="apple-touch-icon" href={`${base}apple-touch-icon.png`} />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={fullUrl} />
+    <meta property="og:image" content={ogImageUrl} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImageUrl} />
+
+    {softwareJsonLd && <script type="application/ld+json" set:html={softwareJsonLd} />}
+
+    <link rel="preload" href={`${base}fonts/plus-jakarta-sans-400.woff2`} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={`${base}fonts/plus-jakarta-sans-700.woff2`} as="font" type="font/woff2" crossorigin />
+    <style set:html={fontFaceCss} />
+
+    <style is:global>
+      :root {
+        --bg: #faf6f1;
+        --surface: #ffffff;
+        --surface-alt: #f1eae2;
+        --ink: #1c1917;
+        --muted: #574e4a;
+        --primary: #a31621;
+        --primary-soft: #fbe9eb;
+        --outline: #d6ccc2;
+        --radius: 12px;
+        --font-latin: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+        --font-bn: 'Noto Sans Bengali', 'Plus Jakarta Sans', system-ui, sans-serif;
+      }
+
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #141211;
+          --surface: #1e1a19;
+          --surface-alt: #2a2422;
+          --ink: #f4efea;
+          --muted: #cbbfb9;
+          --primary: #f06a72;
+          --primary-soft: #5c1119;
+          --outline: #463d3a;
+        }
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: var(--font-latin);
+        line-height: 1.6;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      html[lang='bn'] body {
+        font-family: var(--font-bn);
+      }
+
+      a {
+        color: var(--primary);
+        text-underline-offset: 3px;
+      }
+
+      .skip-link {
+        position: absolute;
+        left: -9999px;
+      }
+
+      .skip-link:focus {
+        left: 16px;
+        top: 16px;
+        background: var(--primary);
+        color: #ffffff;
+        padding: 10px 14px;
+        border-radius: 8px;
+        z-index: 100;
+      }
+
+      .container {
+        width: min(1040px, 100% - 32px);
+        margin: 0 auto;
+      }
+
+      header.site-header {
+        border-bottom: 1px solid var(--outline);
+        background: var(--surface);
+      }
+
+      .nav-bar {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 14px 0;
+      }
+
+      .brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        font-weight: 700;
+        font-size: 1.15rem;
+        color: var(--ink);
+        text-decoration: none;
+      }
+
+      nav.primary-nav {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 16px;
+        align-items: center;
+      }
+
+      nav.primary-nav a {
+        color: var(--ink);
+        text-decoration: none;
+        font-weight: 600;
+        font-size: 0.95rem;
+        min-height: 44px;
+        display: inline-flex;
+        align-items: center;
+      }
+
+      nav.primary-nav a:hover,
+      nav.primary-nav a:focus-visible {
+        color: var(--primary);
+        text-decoration: underline;
+      }
+
+      main {
+        padding: 40px 0 64px;
+      }
+
+      h1 {
+        font-size: clamp(2rem, 4vw, 2.85rem);
+        line-height: 1.15;
+        margin: 0 0 12px;
+      }
+
+      h2 {
+        font-size: 1.5rem;
+        margin: 32px 0 12px;
+      }
+
+      .lead {
+        font-size: 1.1rem;
+        color: var(--muted);
+        max-width: 68ch;
+      }
+
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+        gap: 14px;
+        margin-top: 20px;
+      }
+
+      .card {
+        display: block;
+        background: var(--surface);
+        border: 1px solid var(--outline);
+        border-radius: var(--radius);
+        padding: 18px;
+        text-decoration: none;
+        color: var(--ink);
+      }
+
+      .card:hover,
+      .card:focus-visible {
+        border-color: var(--primary);
+      }
+
+      .card h3 {
+        margin: 0 0 6px;
+        font-size: 1.05rem;
+        color: var(--primary);
+      }
+
+      .card p {
+        margin: 0;
+        font-size: 0.94rem;
+        color: var(--muted);
+      }
+
+      .notice {
+        background: var(--surface-alt);
+        border: 1px solid var(--outline);
+        border-radius: var(--radius);
+        padding: 16px 20px;
+        margin: 24px 0;
+      }
+
+      .play-badge {
+        display: inline-block;
+        margin-top: 12px;
+      }
+
+      .play-badge img {
+        height: 60px;
+        width: auto;
+        display: block;
+      }
+
+      footer.site-footer {
+        border-top: 1px solid var(--outline);
+        background: var(--surface);
+        padding: 28px 0;
+        color: var(--muted);
+        font-size: 0.92rem;
+      }
+
+      .footer-links {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 18px;
+        margin-bottom: 10px;
+      }
+
+      .footer-links a {
+        color: var(--ink);
+      }
+
+      .shot-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+        gap: 16px;
+        margin-top: 16px;
+      }
+
+      .shot-grid img {
+        width: 100%;
+        height: auto;
+        border-radius: 10px;
+        border: 1px solid var(--outline);
+        display: block;
+      }
+
+      :focus-visible {
+        outline: 2px solid var(--primary);
+        outline-offset: 2px;
+      }
+    </style>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">{lang === 'bn' ? 'মূল অংশে যান' : 'Skip to content'}</a>
+    <header class="site-header">
+      <div class="container nav-bar">
+        <a class="brand" href={lang === 'bn' ? `${base}bn/` : base}>
+          <img src={`${base}icon.svg`} alt="" width="32" height="32" />
+          <span>RougePDF</span>
+        </a>
+        <nav class="primary-nav" aria-label={lang === 'bn' ? 'প্রধান নেভিগেশন' : 'Primary'}>
+          <a href={lang === 'bn' ? `${base}bn/` : base}>{lang === 'bn' ? 'হোম' : 'Home'}</a>
+          <a href={`${base}support/`}>{lang === 'bn' ? 'সহায়তা' : 'Support'}</a>
+          <a href={`${base}privacy/`}>{lang === 'bn' ? 'গোপনীয়তা' : 'Privacy'}</a>
+          <a href={`${base}terms/`}>{lang === 'bn' ? 'শর্তাবলী' : 'Terms'}</a>
+          <a href={`${base}contact/`}>{lang === 'bn' ? 'যোগাযোগ' : 'Contact'}</a>
+          <a href={lang === 'bn' ? altEnPath : altBnPath} hreflang={lang === 'bn' ? 'en' : 'bn'}>
+            {lang === 'bn' ? 'English' : 'বাংলা'}
+          </a>
+        </nav>
+      </div>
+    </header>
+    <main id="main" class="container">
+      <slot />
+    </main>
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-links">
+          <a href={`${base}privacy/`}>Privacy Policy</a>
+          <a href={`${base}terms/`}>Terms</a>
+          <a href={`${base}support/`}>Support &amp; FAQ</a>
+          <a href={`${base}contact/`}>Contact</a>
+          <a href={`${base}app-ads.txt`}>app-ads.txt</a>
+        </div>
+        <p>RougePDF by Shah Md. Mahi. All PDF processing runs locally on your Android device.</p>
+      </div>
+    </footer>
+  </body>
+</html>

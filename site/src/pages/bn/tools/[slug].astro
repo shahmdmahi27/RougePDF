@@ -1,0 +1,45 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import { TOOLS, type ToolInfo } from '../../../data/tools';
+
+export function getStaticPaths() {
+  return TOOLS.map((tool) => ({
+    params: { slug: tool.slug },
+    props: { tool },
+  }));
+}
+
+interface Props {
+  tool: ToolInfo;
+}
+
+const { tool } = Astro.props;
+const base = import.meta.env.BASE_URL.endsWith('/')
+  ? import.meta.env.BASE_URL
+  : `${import.meta.env.BASE_URL}/`;
+---
+
+<BaseLayout
+  title={`${tool.titleBn} — RougePDF`}
+  description={tool.summaryBn}
+  lang="bn"
+  canonicalPath={`${base}bn/tools/${tool.slug}/`}
+  altEnPath={`${base}tools/${tool.slug}/`}
+  altBnPath={`${base}bn/tools/${tool.slug}/`}
+>
+  <h1>{tool.titleBn}</h1>
+  <p class="lead">{tool.summaryBn}</p>
+
+  <h2>ব্যবহারের নিয়ম</h2>
+  <ol>
+    {tool.stepsBn.map((step) => (
+      <li>{step}</li>
+    ))}
+  </ol>
+
+  <div class="notice">
+    <p>{tool.noteBn}</p>
+  </div>
+
+  <p><a href={`${base}bn/`}>সব টুলে ফিরে যান</a></p>
+</BaseLayout>

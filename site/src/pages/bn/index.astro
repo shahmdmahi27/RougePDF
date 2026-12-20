@@ -1,0 +1,95 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { TOOLS } from '../../data/tools';
+
+const base = import.meta.env.BASE_URL.endsWith('/')
+  ? import.meta.env.BASE_URL
+  : `${import.meta.env.BASE_URL}/`;
+const coreTools = TOOLS.filter((t) => t.group === 'core');
+const moreTools = TOOLS.filter((t) => t.group === 'more');
+---
+
+<BaseLayout
+  title="RougePDF — Android-এর জন্য অফলাইন পিডিএফ টুলকিট"
+  description="আপনার Android ডিভাইসেই পিডিএফ মার্জ, স্প্লিট, সাজানো, কমপ্রেস, সুরক্ষিত, আনলক এবং রূপান্তর করুন। প্রতিটি টুল বিনামূল্যে।"
+  lang="bn"
+  canonicalPath={`${base}bn/`}
+  altEnPath={base}
+  altBnPath={`${base}bn/`}
+  includeSoftwareSchema={true}
+>
+  <section>
+    <h1>RougePDF</h1>
+    <p class="lead">
+      Android-এর জন্য দ্রুত, পরিচ্ছন্ন এবং সম্পূর্ণ অফলাইন পিডিএফ টুলকিট। প্রতিটি টুল সীমাহীনভাবে বিনামূল্যে, কোনো সাবস্ক্রিপশন বা ওয়াটারমার্ক নেই।
+    </p>
+    <p>
+      আপনার ডকুমেন্ট কখনো ডিভাইসের বাইরে যায় না। অ্যাপে Google AdMob বিজ্ঞাপন থাকে এবং বিজ্ঞাপন সরানোর জন্য একটি ঐচ্ছিক একবারের কেনাকাটা রয়েছে।
+    </p>
+    <a class="play-badge" href="https://play.google.com/store/apps/details?id=com.shahmdmahi.rougepdf">
+      <img src={`${base}google-play-badge.png`} alt="Get it on Google Play" width="215" height="83" />
+    </a>
+  </section>
+
+  <section>
+    <h2>মূল টুলস</h2>
+    <div class="grid">
+      {coreTools.map((tool) => (
+        <a class="card" href={`${base}bn/tools/${tool.slug}/`}>
+          <h3>{tool.titleBn}</h3>
+          <p>{tool.summaryBn}</p>
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <section>
+    <h2>আরও টুলস</h2>
+    <div class="grid">
+      {moreTools.map((tool) => (
+        <a class="card" href={`${base}bn/tools/${tool.slug}/`}>
+          <h3>{tool.titleBn}</h3>
+          <p>{tool.summaryBn}</p>
+        </a>
+      ))}
+    </div>
+  </section>
+  <section>
+    <h2>স্ক্রিনশট</h2>
+    <p class="lead">মূল নমুনা ডকুমেন্ট ব্যবহার করে সরাসরি RougePDF Android ইন্টারফেস থেকে নেওয়া।</p>
+    <div class="shot-grid">
+      <img
+        src={`${base}screenshots/bn-home.png`}
+        alt="RougePDF বাংলা হোম স্ক্রিন এবং মূল অফলাইন পিডিএফ টুলস"
+        width="540"
+        height="1080"
+        loading="lazy"
+        decoding="async"
+      />
+      <img
+        src={`${base}screenshots/bn-merge.png`}
+        alt="RougePDF মার্জ পিডিএফ টুলে সাজানো নমুনা ফাইল"
+        width="540"
+        height="1080"
+        loading="lazy"
+        decoding="async"
+      />
+      <img
+        src={`${base}screenshots/bn-compress.png`}
+        alt="RougePDF কমপ্রেস পিডিএফ টুল এবং প্রকৃত আকারের বার্তা"
+        width="540"
+        height="1080"
+        loading="lazy"
+        decoding="async"
+      />
+      <img
+        src={`${base}screenshots/bn-tablet-home.png`}
+        alt="ট্যাবলেটের জন্য RougePDF অভিযোজিত লেআউট ও নেভিগেশন রেইল"
+        width="540"
+        height="933"
+        loading="lazy"
+        decoding="async"
+      />
+    </div>
+  </section>
+</BaseLayout>

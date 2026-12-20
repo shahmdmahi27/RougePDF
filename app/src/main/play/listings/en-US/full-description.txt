@@ -1,0 +1,24 @@
+RougePDF is an offline PDF toolkit for Android built by Shah Md. Mahi. Every tool works locally on your device with no usage caps, no account, no subscription, and no RougePDF watermark on your documents.
+
+Core tools:
+- Open PDF: continuous scroll, pinch zoom, jump to page, thumbnails, night mode, and password unlock.
+- Merge PDF: select files across folders, arrange order, and combine into one PDF.
+- Split PDF: split by page ranges (such as 1-3, 5), every N pages, or extract selected thumbnails.
+- Organize pages: reorder, rotate 90 degrees, duplicate, and delete pages.
+- Image to PDF: choose photos with the Android Photo Picker, set page size (A4, Letter, Fit image), margins, orientation, and fit mode.
+- PDF to images: export selected or all pages as PNG or JPG with quality control.
+- Compress: three presets (Light, Balanced, Strong) with exact before and after sizes. If a file does not shrink further, RougePDF tells you and keeps your original unchanged.
+- Protect PDF: encrypt with AES-256 passwords and print/copy permission controls.
+- Unlock PDF: remove password protection when you supply the valid password (no cracking or bypass).
+
+Additional tools:
+- Watermark: text or image watermarks with opacity and position options.
+- Page numbers: bottom center, bottom right, or top right with custom start numbers.
+- Visual sign: draw or import a signature image and flatten it onto a page (visual only, not a cryptographic digital signature).
+- Extract text: save selectable text from text-based PDFs to a .txt file (no OCR for scanned PDFs).
+- Scan to PDF: capture pages with CameraX, drag the four corners manually, apply ColorMatrix filters, and build a PDF (no automatic edge detection).
+- Edit metadata: inspect and update title, author, subject, keywords, and creator fields.
+
+Privacy and monetization:
+- Documents never leave your device. There are no developer servers, analytics SDKs, or crash-reporting SDKs.
+- RougePDF uses Google AdMob ads (with Google User Messaging Platform consent management where required) and offers one optional one-time Remove ads purchase through Google Play Billing.

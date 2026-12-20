@@ -1,0 +1,1 @@
+Initial release of RougePDF 1.0.0: offline PDF viewer, merge, split, organize, image conversion, compression, AES-256 protect/unlock, watermark, page numbers, visual sign, text extraction, manual camera scan, and metadata editing. Includes English and Bangla interface support.

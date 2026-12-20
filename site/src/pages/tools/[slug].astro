@@ -1,0 +1,45 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { TOOLS, type ToolInfo } from '../../data/tools';
+
+export function getStaticPaths() {
+  return TOOLS.map((tool) => ({
+    params: { slug: tool.slug },
+    props: { tool },
+  }));
+}
+
+interface Props {
+  tool: ToolInfo;
+}
+
+const { tool } = Astro.props;
+const base = import.meta.env.BASE_URL.endsWith('/')
+  ? import.meta.env.BASE_URL
+  : `${import.meta.env.BASE_URL}/`;
+---
+
+<BaseLayout
+  title={`${tool.titleEn} — RougePDF`}
+  description={tool.summaryEn}
+  lang="en"
+  canonicalPath={`${base}tools/${tool.slug}/`}
+  altEnPath={`${base}tools/${tool.slug}/`}
+  altBnPath={`${base}bn/tools/${tool.slug}/`}
+>
+  <h1>{tool.titleEn}</h1>
+  <p class="lead">{tool.summaryEn}</p>
+
+  <h2>How to use</h2>
+  <ol>
+    {tool.stepsEn.map((step) => (
+      <li>{step}</li>
+    ))}
+  </ol>
+
+  <div class="notice">
+    <p>{tool.noteEn}</p>
+  </div>
+
+  <p><a href={base}>Back to all tools</a></p>
+</BaseLayout>

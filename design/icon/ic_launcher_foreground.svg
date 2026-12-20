@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 108 108" width="108" height="108">
+  <!-- Safe zone is 21..87 (66x66 centered in 108x108). Original folded-corner sheet + horizontal cut line. -->
+  <path d="M34 25H63L75 37V83H34Z" fill="#A31621"/>
+  <path d="M63 25V37H75Z" fill="#6E0E16"/>
+  <rect x="34" y="55" width="41" height="4" fill="#FAF6F1"/>
+  <rect x="42" y="67" width="25" height="3.5" rx="1.75" fill="#FAF6F1" opacity="0.88"/>
+  <rect x="42" y="74.5" width="16" height="3.5" rx="1.75" fill="#FAF6F1" opacity="0.72"/>
+</svg>

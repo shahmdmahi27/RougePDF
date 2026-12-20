@@ -1,0 +1,20 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const base = import.meta.env.BASE_URL.endsWith('/')
+  ? import.meta.env.BASE_URL
+  : `${import.meta.env.BASE_URL}/`;
+---
+
+<BaseLayout
+  title="Page not found — RougePDF"
+  description="The requested page could not be found."
+  lang="en"
+  canonicalPath={`${base}404.html`}
+  altEnPath={base}
+  altBnPath={`${base}bn/`}
+>
+  <h1>Page not found</h1>
+  <p class="lead">That page does not exist or has moved.</p>
+  <p><a href={base}>Return to RougePDF home</a></p>
+</BaseLayout>

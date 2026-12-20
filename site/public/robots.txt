@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://shahmdmahi27.github.io/RougePDF/sitemap.xml
