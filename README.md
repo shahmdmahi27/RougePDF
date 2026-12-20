@@ -44,4 +44,4 @@ python3 scripts/check-links.py site/dist
 - Third-party notices: [THIRD_PARTY_LICENSES.md](THIRD_PARTY_LICENSES.md)
 
 ## License
-Pending owner selection (see [docs/HUMAN_TODO.md](docs/HUMAN_TODO.md)).
+Licensed under the Apache License, Version 2.0. See [LICENSE](LICENSE).

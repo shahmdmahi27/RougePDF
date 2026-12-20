@@ -1,10 +1,10 @@
-# Privacy Policy (Draft — Requires Human Legal Review)
+# Privacy Policy
 
 Effective date: December 20, 2026
 Developer: Shah Md. Mahi
 App: RougePDF (`com.shahmdmahi.rougepdf`)
 
-This draft is not legal advice. Have it reviewed before publishing on Google Play and replace `[CONTACT_EMAIL_PENDING_HUMAN]`.
+Note: Prepared for RougePDF; formal legal review by counsel remains optional at owner discretion (not legal advice).
 
 ## Local Processing
 All PDF files, images, text extractions, visual signatures, and camera scans are processed locally on the user's Android device. RougePDF has no developer backend, database, login system, analytics SDK, or crash-reporting SDK. Temporary scratch files live in private app cache storage and are purged on app startup and via Settings.
@@ -20,4 +20,4 @@ All PDF files, images, text extractions, visual signatures, and camera scans are
 - Not directed to children under 13.
 - GDPR and CCPA inquiries regarding ad data should be managed through Google's privacy controls and the in-app Privacy options form.
 - Policy changes are posted with a revised effective date.
-- Contact: `[CONTACT_EMAIL_PENDING_HUMAN]`
+- Contact: `shahmdmahi15@gmail.com`

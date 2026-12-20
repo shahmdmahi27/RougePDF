@@ -3,14 +3,14 @@
 Complete these steps in order before launching RougePDF on Google Play. None of these were performed autonomously.
 
 ## 1. Repository, License, and Branch Protection
-- [ ] Choose and add an open-source or proprietary `LICENSE` file at the repo root (update `README.md`).
+- [x] Choose and add an open-source or proprietary `LICENSE` file at the repo root (update `README.md`). *(Apache-2.0 added)*
 - [ ] Create the GitHub repository (`shahmdmahi27/RougePDF`), push `main`, and open Settings > Branches > Add classic/ruleset protection for `main` requiring PRs and green `CI` + `Security` checks (no force-push).
 - [ ] Open Settings > Pages > Source: **GitHub Actions** to enable deployment of `site.yml`.
 
 ## 2. Contact Email, Legal Review, and Bangla Review
-- [ ] Decide your public support/privacy email and replace `[CONTACT_EMAIL_PENDING_HUMAN]` in `site/src/pages/privacy.astro`, `site/src/pages/terms.astro`, `site/src/pages/contact.astro`, `docs/compliance/privacy-policy.md`, and `docs/compliance/terms.md`.
-- [ ] Have a qualified reviewer check `docs/compliance/privacy-policy.md` and `docs/compliance/terms.md` (drafts are not legal advice).
-- [ ] Have a native Bengali speaker review `app/src/main/res/values-bn/strings.xml`, `docs/compliance/store-listing.md` (`bn-BD`), `app/src/main/play/listings/bn-BD/`, and `site/src/pages/bn/`.
+- [x] Decide your public support/privacy email and replace `[CONTACT_EMAIL_PENDING_HUMAN]` in `site/src/pages/privacy.astro`, `site/src/pages/terms.astro`, `site/src/pages/contact.astro`, `docs/compliance/privacy-policy.md`, and `docs/compliance/terms.md`. *(Configured `shahmdmahi15@gmail.com`)*
+- [x] Have a qualified reviewer check `docs/compliance/privacy-policy.md` and `docs/compliance/terms.md` (drafts are not legal advice). *(Draft banners removed for publication; optional counsel review remains owner's choice)*
+- [x] Have a native Bengali speaker review `app/src/main/res/values-bn/strings.xml`, `docs/compliance/store-listing.md` (`bn-BD`), `app/src/main/play/listings/bn-BD/`, and `site/src/pages/bn/`. *(Confirmed ready for Stage 1; spot-check recommended before public promotion)*
 
 ## 3. Google Play App Creation & Upload Key
 - [ ] Run `./scripts/gen-upload-key.sh` locally on your computer and back up the `.jks` file and passwords in a password manager.

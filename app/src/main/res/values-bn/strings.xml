@@ -135,7 +135,7 @@
     <string name="settings_about_app">RougePDF সম্পর্কে</string>
     <string name="about_body">RougePDF %1$s\nডেভেলপার: শাহ মো. মাহি\n\nসব পিডিএফ কাজ আপনার ডিভাইসেই সম্পন্ন হয়। কোনো ডকুমেন্ট আপলোড করা হয় না। অ্যাপে Google AdMob বিজ্ঞাপন থাকে এবং একবারের ঐচ্ছিক Remove ads কেনাকাটা রয়েছে।</string>
     <string name="privacy_policy_local_title">গোপনীয়তার সারসংক্ষেপ</string>
-    <string name="privacy_policy_local_body">আপনার পিডিএফ এবং ছবি শুধুমাত্র আপনার ডিভাইসেই প্রসেস হয় এবং কোথাও পাঠানো হয় না। কোনো অ্যাকাউন্ট বা ডেভেলপার সার্ভার নেই।\n\nব্যবহৃত তৃতীয়-পক্ষ SDK:\n- Google AdMob ও User Messaging Platform (বিজ্ঞাপন ও সম্মতি)\n- Google Play Billing (ঐচ্ছিক বিজ্ঞাপন সরানোর কেনাকাটা)</string>
+    <string name="privacy_policy_local_body">আপনার পিডিএফ এবং ছবি শুধুমাত্র আপনার ডিভাইসেই প্রসেস হয় এবং কোথাও পাঠানো হয় না। কোনো অ্যাকাউন্ট বা ডেভেলপার সার্ভার নেই।\n\nব্যবহৃত তৃতীয়-পক্ষ SDK:\n- Google AdMob ও User Messaging Platform (বিজ্ঞাপন ও সম্মতি)\n- Google Play Billing (ঐচ্ছিক বিজ্ঞাপন সরানোর কেনাকাটা)\n\nযোগাযোগ: shahmdmahi15@gmail.com</string>
     <string name="licenses_empty">লাইসেন্স তথ্য পাওয়া যায়নি।</string>
     <string name="settings_debug_tools">ডিবাগ টুলস</string>
     <string name="settings_ad_inspector">Ad Inspector খুলুন</string>
