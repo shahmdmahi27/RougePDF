@@ -14,9 +14,9 @@ Complete these steps in order before launching RougePDF on Google Play. None of 
 
 ## 3. Google Play App Creation & Upload Key
 - [x] Generate upload keystore locally (`~/android-keystores/rougepdf-keystore`, alias `rougepdf-key`, `chmod 600`, directory `700`; old `~/rougepdf-upload-key.jks` deleted) and back it up safely in a password manager.
-- [ ] Open Play Console > Create app > Name: `RougePDF`, Default language: `English (US)`, App type: `App`, Free/Paid: `Free`.
-- [ ] Confirm **Play App Signing** is enabled when uploading your first signed AAB (`app/build/outputs/bundle/release/app-release.aab`, `1.0.0-internal`, `versionCode=1`) to **Testing > Internal testing**.
-- [ ] Verify **EU trader status (DSA)** under Developer account > Account details.
+- [x] Open Play Console > Create app > Name: `RougePDF`, Default language: `English (US)`, App type: `App`, Free/Paid: `Free`.
+- [x] Confirm **Play App Signing** is enabled when uploading your first signed AAB (`app/build/outputs/bundle/release/app-release.aab`, `1.0.0-internal`, `versionCode=1`) to **Testing > Internal testing**.
+- [x] Verify **EU trader status (DSA)** under Developer account > Account details.
 
 ## 4. Google Cloud Service Account & Play Developer API
 - [x] *(Skipped by owner choice — manual Play Console AAB uploads. `.github/workflows/release.yml` automatically skips the Play API upload step when `PLAY_SERVICE_ACCOUNT_JSON` is unset and still produces signed GitHub Releases.)*
@@ -44,13 +44,15 @@ Add under GitHub > Settings > Secrets and variables > Actions:
 
 ## 7. Play Billing (`remove_ads`)
 - [x] Confirm your Play Console merchant / payments profile is active and eligible to sell one-time products. *(Confirmed active by owner; `BILLING_UI_ENABLED=true`.)*
-- [ ] Create one-time product with exact ID `remove_ads`, name `Remove ads`, active buy option, and pricing.
-- [ ] Add license testers under Setup > License testing and test purchase, pending state, restore, and refund on the internal testing track.
+- [x] Create one-time product with exact ID `remove_ads`, name `Remove ads`, active buy option (`remove-ads-buy`), and pricing (`$2.01`).
+- [x] Add license testers under Setup > License testing (`RESPOND_NORMALLY`). *(Verify purchase, pending state, restore, and refund on an Android 8.0+ phone via Internal testing.)*
 
-## 8. Play Console App Content Declarations
-- [ ] Complete every form using [docs/compliance/play-console-answers.md](compliance/play-console-answers.md) (Privacy policy URL, Ads: Yes, App access, Content rating IARC, Target audience: 13+ only, Advertising ID, Data safety, Government/Financial/Health/News: No, Camera permission justification).
+## 8. Play Console App Content Declarations & Store Listing
+- [x] Complete every form using [docs/compliance/play-console-answers.md](compliance/play-console-answers.md) (Privacy policy URL, Ads: Yes, App access, Content rating IARC, Target audience: 13+ only, Advertising ID, Data safety audited via CSV export, Government/Financial/Health/News: No).
+- [x] Save Store Settings and EN (`en-US`) + BN (`bn-BD`) Main Store Listings with icon, feature graphic, and all 18 real screenshots.
 
-## 9. Closed Testing & Production Release
-- [ ] If your personal Play developer account was created on or after **November 13, 2023**, run a **Closed testing** track with at least **12 opted-in testers** continuously for **14 consecutive days** (recruit 15–20 to buffer dropouts; internal testing does not count). Source: https://support.google.com/googleplay/android-developer/answer/14151465 (retrieved 2026-12-20).
-- [ ] After 14 days, submit the Production access questionnaire and wait for Google review.
-- [ ] Tag `v1.0.0` and push tag to trigger `.github/workflows/release.yml`, then promote via `.github/workflows/promote.yml` with a staged rollout (for example `0.1`).
+## 9. Closed Testing, Production Release & AdMob Linking
+- [ ] If Play Console shows the personal-account closed test requirement (accounts created on/after **November 13, 2023**), upload `rougepdf-1.0.0.aab` (`versionCode=1000000`) to **Closed testing** with at least **12 opted-in testers** continuously for **14 consecutive days** (recruit 15–20 to buffer dropouts). Source: https://support.google.com/googleplay/android-developer/answer/14151465 (retrieved 2026-12-20).
+- [ ] Once Production is unlocked, roll out `rougepdf-1.0.0.aab` with a staged rollout (start at `10%`, monitor Android vitals crash `<1.09%` / ANR `<0.47%` for 48 hours, then expand to `100%`).
+- [ ] After RougePDF is live on Google Play, link `com.shahmdmahi.rougepdf` inside **AdMob > Apps > RougePDF > App settings > App store details** and confirm `https://shahmdmahi27.github.io/app-ads.txt` shows authorized.
+- [ ] Optional: toggle `enforce_admins: true` on `main` branch protection in GitHub Settings.
