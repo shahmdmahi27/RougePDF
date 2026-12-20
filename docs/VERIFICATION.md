@@ -175,6 +175,18 @@ gh workflow run instrumented.yml --repo shahmdmahi27/RougePDF
 - Verified `curl -i https://shahmdmahi27.github.io/app-ads.txt` returns `HTTP/2 200` (`content-type: text/plain; charset=utf-8`) with `google.com, pub-3343008213040694, DIRECT, f08c47fec0942fa0`.
 - Updated `site/public/app-ads.txt` mirror in `RougePDF`.
 
+## Stage 6.1 — Upload Keystore Secrets & Signed First-Upload AAB (2026-12-21)
+- Generated dedicated RSA 4096-bit upload keystore at `~/android-keystores/rougepdf-keystore` (`chmod 600`, directory `chmod 700`, alias `rougepdf-key`, valid 10,000 days, SHA-256 `F9:5B:2C:FB:90:75:CD:CA:42:8F:D7:A5:F4:1B:16:A0:7F:12:A0:22:31:38:60:C2:EC:4B:88:31:FD:20:EF:B6`). Previous `~/rougepdf-upload-key.jks` deleted.
+- Configured all 8 GitHub Actions secrets on `shahmdmahi27/RougePDF` (verified via `gh secret list`; values never committed): `ADMOB_APP_ID`, `ADMOB_BANNER_ID`, `ADMOB_NATIVE_ID`, `ADMOB_INTERSTITIAL_ID`, `KEYSTORE_BASE64`, `KEYSTORE_PASSWORD`, `KEY_ALIAS`, `KEY_PASSWORD` (`PLAY_SERVICE_ACCOUNT_JSON` skipped by owner choice for manual Play Console uploads).
+- Built real signed first-upload AAB (`versionName=1.0.0-internal`, `versionCode=1`, `BILLING_UI_ENABLED=true`) with real AdMob IDs passed strictly via environment variables:
+  - `BUILD SUCCESSFUL in 9m 9s`
+  - `:app:verifyMergedManifestPermissions` PASSED (`targetSdk=37, debuggable=false`)
+  - `:app:verifyLicenseCompliance` PASSED (`219 libraries`)
+  - `:app:lintVitalRelease` PASSED
+  - `jarsigner -verify`: `jar verified.`
+  - `scripts/verify-aab.py`: `19,166,938 bytes (18.28 MiB)`, `16` native `.so` files 16 KB aligned, `AAB verification PASSED.`
+  - Output AAB: `app/build/outputs/bundle/release/app-release.aab` (SHA-256: `b5e30b952d48c9addc8f61815bd5e8beed596abd407025110c260b8af676d809`, gitignored).
+
 ## Local Emulator Attempt (Initial 2026-12-20 Run — Superseded by Stage 3 Above)
 ```bash
 "$ANDROID_HOME/emulator/emulator" -avd Medium_Phone_API_37.0 -no-window -no-audio -no-boot-anim -memory 2048 -gpu swiftshader_indirect

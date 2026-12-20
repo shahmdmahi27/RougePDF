@@ -13,15 +13,13 @@ Complete these steps in order before launching RougePDF on Google Play. None of 
 - [x] Have a native Bengali speaker review `app/src/main/res/values-bn/strings.xml`, `docs/compliance/store-listing.md` (`bn-BD`), `app/src/main/play/listings/bn-BD/`, and `site/src/pages/bn/`. *(Confirmed ready for Stage 1; spot-check recommended before public promotion)*
 
 ## 3. Google Play App Creation & Upload Key
-- [ ] Run `./scripts/gen-upload-key.sh` locally on your computer and back up the `.jks` file and passwords in a password manager.
+- [x] Generate upload keystore locally (`~/android-keystores/rougepdf-keystore`, alias `rougepdf-key`, `chmod 600`, directory `700`; old `~/rougepdf-upload-key.jks` deleted) and back it up safely in a password manager.
 - [ ] Open Play Console > Create app > Name: `RougePDF`, Default language: `English (US)`, App type: `App`, Free/Paid: `Free`.
-- [ ] Confirm **Play App Signing** is enabled when uploading your first manually built signed AAB to **Testing > Internal testing**.
+- [ ] Confirm **Play App Signing** is enabled when uploading your first signed AAB (`app/build/outputs/bundle/release/app-release.aab`, `1.0.0-internal`, `versionCode=1`) to **Testing > Internal testing**.
 - [ ] Verify **EU trader status (DSA)** under Developer account > Account details.
 
 ## 4. Google Cloud Service Account & Play Developer API
-- [ ] In Google Cloud Console, create a project and enable **Google Play Android Developer API**.
-- [ ] Create a Service Account and download a JSON key (keep strictly outside git).
-- [ ] In Play Console > Users and permissions > Invite new users > enter the service account email > grant **Releases** permission for RougePDF only.
+- [x] *(Skipped by owner choice — manual Play Console AAB uploads. `.github/workflows/release.yml` automatically skips the Play API upload step when `PLAY_SERVICE_ACCOUNT_JSON` is unset and still produces signed GitHub Releases.)*
 
 ## 5. AdMob App, Ad Units & `app-ads.txt`
 - [x] In AdMob, create the Android app **RougePDF** (package `com.shahmdmahi.rougepdf`) — *(link it to the Play listing once published in Stage 6/10)*.
@@ -34,18 +32,18 @@ Complete these steps in order before launching RougePDF on Google Play. None of 
 
 ## 6. GitHub Repository Secrets
 Add under GitHub > Settings > Secrets and variables > Actions:
-- [ ] `KEYSTORE_BASE64` (base64 of your upload `.jks`)
-- [ ] `KEYSTORE_PASSWORD`
-- [ ] `KEY_ALIAS`
-- [ ] `KEY_PASSWORD`
-- [ ] `PLAY_SERVICE_ACCOUNT_JSON` (full JSON text of service account key)
+- [x] `KEYSTORE_BASE64` (base64 of `~/android-keystores/rougepdf-keystore`)
+- [x] `KEYSTORE_PASSWORD`
+- [x] `KEY_ALIAS` (`rougepdf-key`)
+- [x] `KEY_PASSWORD`
+- [x] `PLAY_SERVICE_ACCOUNT_JSON` *(skipped by owner choice — manual Play uploads)*
 - [x] `ADMOB_APP_ID`
 - [x] `ADMOB_BANNER_ID`
 - [x] `ADMOB_NATIVE_ID`
 - [x] `ADMOB_INTERSTITIAL_ID`
 
 ## 7. Play Billing (`remove_ads`)
-- [ ] Confirm your Play Console merchant / payments profile is active and eligible to sell one-time products. *(If blocked, pass `-Prougepdf.billingUiEnabled=false` until approved so no non-functional purchase button ships.)*
+- [x] Confirm your Play Console merchant / payments profile is active and eligible to sell one-time products. *(Confirmed active by owner; `BILLING_UI_ENABLED=true`.)*
 - [ ] Create one-time product with exact ID `remove_ads`, name `Remove ads`, active buy option, and pricing.
 - [ ] Add license testers under Setup > License testing and test purchase, pending state, restore, and refund on the internal testing track.
 
