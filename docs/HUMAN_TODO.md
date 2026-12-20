@@ -4,8 +4,8 @@ Complete these steps in order before launching RougePDF on Google Play. None of 
 
 ## 1. Repository, License, and Branch Protection
 - [x] Choose and add an open-source or proprietary `LICENSE` file at the repo root (update `README.md`). *(Apache-2.0 added)*
-- [ ] Create the GitHub repository (`shahmdmahi27/RougePDF`), push `main`, and open Settings > Branches > Add classic/ruleset protection for `main` requiring PRs and green `CI` + `Security` checks (no force-push).
-- [ ] Open Settings > Pages > Source: **GitHub Actions** to enable deployment of `site.yml`.
+- [x] Create the GitHub repository (`shahmdmahi27/RougePDF`), push `main`, and open Settings > Branches > Add classic/ruleset protection for `main` requiring PRs and green `CI` + `Security` checks (no force-push). *(Public repo live; branch protection applied with `enforce_admins: false` during guided setup — toggle to `true` before production launch)*
+- [x] Open Settings > Pages > Source: **GitHub Actions** to enable deployment of `site.yml`. *(Live at `https://shahmdmahi27.github.io/RougePDF/`)*
 
 ## 2. Contact Email, Legal Review, and Bangla Review
 - [x] Decide your public support/privacy email and replace `[CONTACT_EMAIL_PENDING_HUMAN]` in `site/src/pages/privacy.astro`, `site/src/pages/terms.astro`, `site/src/pages/contact.astro`, `docs/compliance/privacy-policy.md`, and `docs/compliance/terms.md`. *(Configured `shahmdmahi15@gmail.com`)*

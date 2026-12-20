@@ -133,6 +133,21 @@ Observed output:
 - Confirmed `/tmp/rougepdf_dryrun.jks` deleted (`test ! -e /tmp/rougepdf_dryrun.jks`).
 - Note: `.github/workflows/ci.yml`, `instrumented.yml`, `release.yml`, `security.yml`, and `site.yml` were updated to install `platforms;android-37.2`, run `export-assets.py`, drop `allowDryRunAdIds=true` on non-sample CI dry-run IDs, and serve `site/dist` under `BASE_PATH` during Lighthouse.
 
+## Stage 2 — GitHub Repository, Actions CI/Security/Site & Live GitHub Pages (2026-12-20)
+- Repository created and pushed (public, Apache-2.0): `https://github.com/shahmdmahi27/RougePDF` (commit `edc054a`).
+- GitHub Pages enabled with `build_type=workflow`, `https_enforced=true`.
+- Workflow runs on `edc054aab0455bd5e19de46d9b9a042215d0350e`:
+  - **Site** (`50658413149`): `success` (`Build, Validate, Link Check & Lighthouse` 29s + `Deploy GitHub Pages` 10s) — `https://github.com/shahmdmahi27/RougePDF/actions/runs/50658413149`
+  - **Security** (`50658413074`): `success` (`Secret Scan (gitleaks)` 7s + `CodeQL Analysis (public repos)`) — `https://github.com/shahmdmahi27/RougePDF/actions/runs/50658413074`
+  - **CI** (`50658413169`): `success` (12m 8s — full build, lint, tests, Kover, licenses, sample-ad-ID gate, R8 release bundle, manifest & AAB checks) — `https://github.com/shahmdmahi27/RougePDF/actions/runs/50658413169`
+- Live HTTP checks (`curl`):
+  - `200 https://shahmdmahi27.github.io/RougePDF/`
+  - `200 https://shahmdmahi27.github.io/RougePDF/bn/`
+  - `200 https://shahmdmahi27.github.io/RougePDF/privacy/` (verified contains `shahmdmahi15@gmail.com`)
+  - `200 https://shahmdmahi27.github.io/RougePDF/terms/`
+  - `200 https://shahmdmahi27.github.io/RougePDF/contact/`
+  - `200 https://shahmdmahi27.github.io/RougePDF/support/`
+
 ## Local Emulator Attempt (Blocked by Host Disk Space)
 ```bash
 "$ANDROID_HOME/emulator/emulator" -avd Medium_Phone_API_37.0 -no-window -no-audio -no-boot-anim -memory 2048 -gpu swiftshader_indirect

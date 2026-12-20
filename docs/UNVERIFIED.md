@@ -6,7 +6,7 @@ Items that cannot be verified autonomously in this local environment are tracked
 - Google Play Console app creation, first manual AAB upload, and Play App Signing verification (requires owner's Play Console account).
 - Live Google AdMob ad serving, fill rates, and real EEA UMP consent form delivery with production publisher ID (requires real AdMob account linked to Play listing and `app-ads.txt` on root domain).
 - Live Google Play Billing `remove_ads` purchase, acknowledgement, pending payment transition, and refund revocation against Play servers (requires active payments profile, created one-time product, license testers, and internal test track).
-- GitHub Pages live deployment, branch protection rules, Dependabot, gitleaks, CodeQL, and Actions workflow execution on GitHub servers (no remote repo created or pushed autonomously; LICENSE choice belongs to owner).
+- GitHub Actions automated release/promote workflows (`release.yml`, `promote.yml`) require Play signing & service account secrets (Stages 4–8).
 - Google Play closed testing requirement (12 opted-in testers for 14 consecutive days for personal accounts created after 2023-11-13) and production access review.
 - Physical mid-range Android device (API 26+) cold-start timing, CameraX document capture UX, TalkBack audio walkthrough, and 3 GB RAM device stress verification.
 - Native Bengali linguistic review of all Bangla UI strings, store listing text, screenshot captions, and website copy.
