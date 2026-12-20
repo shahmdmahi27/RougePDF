@@ -187,6 +187,14 @@ gh workflow run instrumented.yml --repo shahmdmahi27/RougePDF
   - `scripts/verify-aab.py`: `19,166,938 bytes (18.28 MiB)`, `16` native `.so` files 16 KB aligned, `AAB verification PASSED.`
   - Output AAB: `app/build/outputs/bundle/release/app-release.aab` (SHA-256: `b5e30b952d48c9addc8f61815bd5e8beed596abd407025110c260b8af676d809`, gitignored).
 
+## Stage 9 — Production Release `v1.0.0` (2026-12-21)
+- Annotated tag `v1.0.0` pushed on commit `64b1515`.
+- GitHub Actions `Release` workflow run **`50672644147`**: **`success`** (`6m 0s`) — `https://github.com/shahmdmahi27/RougePDF/actions/runs/50672644147`
+- Published GitHub Release: `https://github.com/shahmdmahi27/RougePDF/releases/tag/v1.0.0`
+- Assets downloaded to `~/Downloads/rougepdf-v1.0.0/` and verified with `sha256sum -c SHA256SUMS.txt`:
+  - `rougepdf-1.0.0.aab` (`18.28 MiB`, `versionCode=1000000`): `OK` (`1d6152e882e83a6492ac621f5b4e36bedbf173fcf0eb0d7f78b3e3cd7081784a`)
+  - `mapping-1.0.0.txt` (`94.68 MiB`): `OK` (`d2ecbea69ce2b562dfc06ef655bbb0941b42821d3fbfe2adf629479a3dc44d52`)
+
 ## Local Emulator Attempt (Initial 2026-12-20 Run — Superseded by Stage 3 Above)
 ```bash
 "$ANDROID_HOME/emulator/emulator" -avd Medium_Phone_API_37.0 -no-window -no-audio -no-boot-anim -memory 2048 -gpu swiftshader_indirect
