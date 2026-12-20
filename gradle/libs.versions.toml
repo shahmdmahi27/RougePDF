@@ -1,7 +1,7 @@
 [versions]
 # Build toolchain (verified 2026-12-20)
 agp = "9.5.3"
-kotlin = "2.4.21"
+kotlin = "2.5.0"
 ksp = "2.3.16"
 hilt = "2.61"
 hiltNavigationCompose = "1.4.0"
