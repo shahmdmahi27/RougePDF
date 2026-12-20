@@ -148,7 +148,28 @@ Observed output:
   - `200 https://shahmdmahi27.github.io/RougePDF/contact/`
   - `200 https://shahmdmahi27.github.io/RougePDF/support/`
 
-## Local Emulator Attempt (Blocked by Host Disk Space)
+## Stage 3 — Connected Android Instrumentation Tests (Cloud API 36 KVM + Local API 37) (2026-12-21)
+
+### GitHub Actions KVM Emulator (API 36, Pixel 6, 3072 MB RAM)
+```bash
+gh workflow run instrumented.yml --repo shahmdmahi27/RougePDF
+```
+- Run **`50660600049`**: **`success`** (`5m 23s`) — `https://github.com/shahmdmahi27/RougePDF/actions/runs/50660600049`
+- Artifact `instrumented-reports` verified:
+  - `PdfEngineInstrumentedTest`: **2 passed, 0 failed, 0 skipped** (`7.446s`: `0.899s`, `6.547s`) — AES-256 protect/unlock, `PdfRenderer`, `pdfToImages`, and 500-page merge/split/render stress test.
+  - `RougeAppInstrumentedTest`: **2 passed, 0 failed, 0 skipped** (`15.464s`: `9.584s`, `5.880s`) — Compose activity launch, Home -> Settings scrolling, Merge/Split navigation back.
+
+### Local Emulator (`Medium_Phone_API_37.0`, API 37, after host disk freed to 47 GB)
+- Built APKs cleanly (`app-debug.apk` `42M`, `app-debug-androidTest.apk` `1.1M`, `pdf-engine-debug-androidTest.apk` `13M`).
+- `:pdf-engine:connectedDebugAndroidTest` (`am instrument -w -r`): **`OK (2 tests)` in `30.096s`** (`stress500PageMergeSplitAndRenderWithoutOom` PASS, `aes256ProtectUnlockAndPdfRendererWorkOnRuntime` PASS).
+- `:app` 5 cold starts (`am start -W -S com.shahmdmahi.rougepdf/.MainActivity`, debug APK on SwiftShader CPU emulator):
+  - `TotalTime`: `6588 ms`, `5999 ms`, `7873 ms`, `6798 ms`, `6232 ms` (median **`6588 ms`**; reflects unminified debug dex with LeakCanary on CPU-rendered emulator).
+- `dumpsys meminfo com.shahmdmahi.rougepdf`: `TOTAL PSS: 156,742 KB` (`~153 MiB`), `TOTAL RSS: 280,324 KB`, `Java Heap: 17,768 KB`, `Native Heap: 12,112 KB`, `Code: 100,268 KB`, `WebViews: 0`.
+- `StrictMode` / `AndroidRuntime` logcat after cold starts: empty (0 violations, 0 crashes).
+- `:app:connectedDebugAndroidTest` on local API 37 hit host-CPU starvation `BIND APPLICATION ANR` (`timeoutMillis=8000`, `5.1%` CPU) alongside simultaneous `ANR in com.android.systemui` and `ANR in com.google.android.as` during post-boot emulator load (zero Java or native app crash). The full suite passed cleanly on the API 36 KVM GitHub Actions runner (`50660600049`).
+- Connected USB phone `ee99c256` remained `unauthorized` (previously observed as `SM_A500F`, API 25 < `minSdk 26`) and was not targeted.
+
+## Local Emulator Attempt (Initial 2026-12-20 Run — Superseded by Stage 3 Above)
 ```bash
 "$ANDROID_HOME/emulator/emulator" -avd Medium_Phone_API_37.0 -no-window -no-audio -no-boot-anim -memory 2048 -gpu swiftshader_indirect
 ```
