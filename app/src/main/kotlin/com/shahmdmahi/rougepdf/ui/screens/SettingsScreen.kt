@@ -6,6 +6,8 @@ import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
@@ -46,6 +48,7 @@ import com.shahmdmahi.rougepdf.ui.theme.RougeRadii
 import com.shahmdmahi.rougepdf.ui.theme.RougeSpacing
 import com.shahmdmahi.rougepdf.ui.theme.ThemeMode
 
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun SettingsScreen(
     settings: AppSettings,
@@ -86,7 +89,10 @@ fun SettingsScreen(
         // Appearance
         SettingsSection(title = stringResource(R.string.settings_appearance)) {
             Text(stringResource(R.string.settings_theme), style = MaterialTheme.typography.labelLarge)
-            Row(horizontalArrangement = Arrangement.spacedBy(RougeSpacing.Sm)) {
+            FlowRow(
+                horizontalArrangement = Arrangement.spacedBy(RougeSpacing.Sm),
+                verticalArrangement = Arrangement.spacedBy(RougeSpacing.Xs),
+            ) {
                 FilterChip(
                     selected = settings.themeMode == ThemeMode.SYSTEM,
                     onClick = { onThemeChange(ThemeMode.SYSTEM) },
@@ -123,7 +129,10 @@ fun SettingsScreen(
             }
 
             Text(stringResource(R.string.settings_language), style = MaterialTheme.typography.labelLarge)
-            Row(horizontalArrangement = Arrangement.spacedBy(RougeSpacing.Sm)) {
+            FlowRow(
+                horizontalArrangement = Arrangement.spacedBy(RougeSpacing.Sm),
+                verticalArrangement = Arrangement.spacedBy(RougeSpacing.Xs),
+            ) {
                 FilterChip(
                     selected = currentLang.isEmpty(),
                     onClick = { AppCompatDelegate.setApplicationLocales(LocaleListCompat.getEmptyLocaleList()) },
